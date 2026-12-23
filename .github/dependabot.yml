@@ -1,0 +1,20 @@
+# Dependabot — GitHub Actions versions ONLY (decision 2026-12-23, KB: dependency-bots).
+# Why only actions: Buildroot pins are watched by ga-ops upstream-watch (advisory
+# match against the real pin) and images by the trivy CVE gate + weekly cve-rescan;
+# a version bot there would be a second source for the same truth. Action versions
+# had no watcher at all. One grouped PR per month; major bumps need the N68
+# changelog review in the PR before merge.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - "/"
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "ci(deps)"
+    labels: ["dependencies", "ci"]
