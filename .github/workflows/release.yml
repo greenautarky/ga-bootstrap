@@ -22,7 +22,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Resolve version + assert pyproject matches
         id: ver
@@ -58,7 +58,7 @@ jobs:
           echo "--- SHA256SUMS ---"; cat SHA256SUMS
 
       - name: Install oras
-        uses: oras-project/setup-oras@v1
+        uses: oras-project/setup-oras@v2
 
       - name: Push OCI artifact to GHCR
         run: |
